@@ -36,26 +36,21 @@ table{border-collapse:collapse;width:100%}th{text-align:left;color:var(--blue)}t
 .ctl label{display:flex;align-items:center;gap:8px;flex:1 1 170px;white-space:nowrap}.ctl output{min-width:2.8em;font-variant-numeric:tabular-nums}
 input[type=range]{flex:1;height:44px;accent-color:var(--acc);margin:0;min-width:70px}
 .field{background:var(--field);color:var(--deep);padding-bottom:0}.field h1{font-size:clamp(38px,6.2vw,92px)}.field h2{font-size:clamp(34px,5vw,74px)}
-.field p{max-width:44em;font-size:1.1em}.field .demo{flex:1;margin-inline:calc(-1*max(5vw,18px));min-height:180px}.field .demo canvas{min-height:180px}
-.demo .out{font-size:max(16px,.62vw + .75vh)}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:1.6em;align-content:center}
-.map a{color:inherit;text-decoration:none;border-top:6px solid var(--blue);padding-top:.7em;display:block}.map a:hover{border-color:var(--acc)}.map b{font-size:1.25em;display:block;line-height:1.15;margin-bottom:.4em}
+.field p{max-width:44em;font-size:1.1em}.field .by{font-size:clamp(22px,2.6vw,40px);font-weight:600}.field .demo{flex:1;margin-inline:calc(-1*max(5vw,18px));min-height:180px}.field .demo canvas{min-height:180px}
+.demo .out{font-size:max(16px,.62vw + .75vh)}
+
 nav{display:flex;gap:8px;align-items:center;padding:8px max(16px,env(safe-area-inset-right));border-top:1px solid var(--line);background:var(--bg)}
 nav select{flex:1 1 0;max-width:460px;text-overflow:ellipsis}#num{margin-left:auto;font:600 16px Figtree,system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}
 #next{background:var(--field);color:var(--deep);min-width:112px}
 #bar{height:4px;background:var(--acc);width:0;transition:width .3s}
-@media(max-width:760px){.katex-display>.katex{font-size:.98em}.two,.half,.map{grid-template-columns:minmax(0,1fr);flex:none}.demo{min-height:400px}.field .demo{min-height:200px}td{padding-right:.5em}table{font-size:14px}h2{font-size:1.6em}nav button{padding:0 10px}#fs{display:none}#next{min-width:92px}.map{gap:1.2em}}
+@media(max-width:760px){.katex-display>.katex{font-size:.98em}.two,.half,.demo{min-height:400px}.field .demo{min-height:200px}td{padding-right:.5em}table{font-size:14px}h2{font-size:1.6em}nav button{padding:0 10px}#fs{display:none}#next{min-width:92px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="deck" tabindex="-1">
 
-<section class="field" id="title" data-t="Title"><h1>Advanced Topics in Calculus</h1>
-<p>Calculus IV (2301204)<br>Based on the lecture notes of Phichet Chaoha</p>
-<p>The curve is $\sum_{n=1}^{N}\frac{\sin(n^2x)}{n^2}$, gaining one term at a time. Its limit is continuous everywhere, as we prove in Chapter 1.</p>
+<section class="field" id="title" data-t="Title"><h1>2301204 Calculus IV</h1>
+<p class="by">by Phichet Chaoha</p>
 <div class="demo" data-d="riemann"></div></section>
-
-<section id="map" data-t="Course map"><h2>Three chapters, one habit: check the hypotheses first</h2>
-<div class="map"><a href="#ch1"><b>Sequences and series of functions</b>When may we move a limit, integral or derivative through another limit?</a><a href="#ch2"><b>Improper integrals</b>Does an integral over an infinite interval, or of an unbounded function, have a finite value?</a><a href="#ch3"><b>Line and surface integrals</b>How does what happens on a boundary determine what happens inside?</a></div>
-<p class="mut">Use the arrow keys or a clicker. Each press reveals the next solution step, then moves on. Drag any slider to explore a graph.</p></section>
 
 <section class="field" id="ch1" data-t="Chapter 1. Sequences and series of functions"><h2>Chapter 1. Sequences and series of functions</h2>
 <p>Every $x^n$ is continuous on $[0,1]$. The limit is not. What went wrong, and what condition prevents it?</p><div class="demo" data-d="powers"></div></section>
@@ -235,7 +230,7 @@ function drawSeries(g,o,N){const p=plot(g,box(g),o.x,o.y),c=g.c;if(o.R<9){c.fill
  p.axes(o.R<9?[-1,1]:[-4,-2,2],[1]);p.curve(o.F,K.blue,4);p.curve(x=>{let s=0;for(let k=0;k<N;k++)s+=o.T(x,k);return s},K.acc,3)}
 const D={
 riemann:{art:1,draw(g,s,t){const N=min(60,1+floor(t*1.6)),p=plot(g,[0,0,g.w,g.h],[0,TAU],[-1.45,1.45]);p.line(0,0,TAU,0,'#14207a66',1.5);for(const[m,a]of[[1,.25],[max(1,floor(N/3)),.45]]){g.c.globalAlpha=a;p.curve(x=>{let v=0;for(let n=1;n<=m;n++)v+=sin(n*n*x)/n/n;return v},'#17258f',2,0,TAU,700)}g.c.globalAlpha=1;
- p.curve(x=>{let v=0;for(let n=1;n<=N;n++)v+=sin(n*n*x)/n/n;return v},'#17258f',4,0,TAU,min(1400,g.w));g.c.fillStyle='#17258f';g.c.textAlign='right';g.c.fillText('N = '+N,g.w-24,g.h-18)}},
+ p.curve(x=>{let v=0;for(let n=1;n<=N;n++)v+=sin(n*n*x)/n/n;return v},'#17258f',4,0,TAU,min(1400,g.w))}},
 powers:{art:1,draw(g,s,t){const n=1+(t*.9%6)**2.1,w=min(g.w*.9,g.h*1.9),p=plot(g,[(g.w-w)/2,18,w,g.h-36],[0,1],[0,1.05]);p.line(0,0,1,0,'#17258f',2);for(let k=1;k<n;k+=1+k*.5){g.c.globalAlpha=.35;p.curve(x=>x**k,'#17258f',2)}g.c.globalAlpha=1;p.curve(x=>x**n,'#17258f',5);p.dot(1,1,'#ffffff',8);g.c.fillStyle='#17258f';g.c.textAlign='left';g.c.fillText('n = '+floor(n),p.X(.04),p.Y(.92))}},
 sincart:{art:1,draw(g,s,t){const B=1+(t*3)%42,p=plot(g,[0,10,g.w,g.h-20],[0,40],[-.3,1]);p.curve(sincF,'#14207a88',2,.01,40,900);p.area(x=>max(0,sincF(x)),'#17258f',.01,B,.95);p.area(x=>min(0,sincF(x)),'#ffffff',.01,B,.95);p.line(0,0,40,0,'#17258f',2)}},
 surfart:{art:1,draw(g,s,t){const b=K.bg,a=K.acc;K.bg='#ffd23f';K.acc='#0b1145';drawSurf(g,{u:[-1.7,1.7],v:[-1.7,1.7],r:(u,v)=>[u,v,.45*sin(1.6*u+t*.7)*cos(1.5*v)],z:0},1,t*.12,t,.34,'#2f45d8','#fff',1);K.bg=b;K.acc=a}},
@@ -319,7 +314,6 @@ addEventListener('keydown',e=>{if(e.target.matches('input,select')||e.ctrlKey||e
  const f={ArrowRight:fwd,PageDown:fwd,' ':fwd,ArrowLeft:back,PageUp:back,Home:()=>go(0,true),End:()=>go(S.length-1,true)}[k];if(f){e.preventDefault();f()}});
 const byHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==cur)go(i,true)};
 addEventListener('hashchange',byHash);
-$$('.map a').forEach(a=>a.onclick=e=>{e.preventDefault();go(S.findIndex(s=>'#'+s.id===a.getAttribute('href')),true)});
 // grow each slide's text until it fills the screen
 function fit(){S.forEach(s=>{s.style.fontSize='';if(deck.clientWidth<=760||s.classList.contains('field'))return;const T=[...s.querySelectorAll('.col,.thm,.katex-display,table,.two')],h=s.querySelector('h2');h.style.fontSize='';const base=parseFloat(getComputedStyle(s).fontSize),H=parseFloat(getComputedStyle(h).fontSize);
  h.style.fontSize=H+'px';for(let k=1.7;k>1;k-=.1){s.style.fontSize=base*k+'px';if(s.scrollHeight<=s.clientHeight+1&&T.every(e=>e.scrollWidth<=e.clientWidth+1&&(!e.matches('.two:not(.half)>.col')||e.scrollHeight<=e.clientHeight+1)))return}s.style.fontSize=''})}
